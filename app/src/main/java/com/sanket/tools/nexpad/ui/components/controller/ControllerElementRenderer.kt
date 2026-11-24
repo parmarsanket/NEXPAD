@@ -46,6 +46,10 @@ fun ControllerElementRenderer(
 ) {
     val context = LocalContext.current
     val isNative = remember(customComponentId) { NativeComponentRegistry.isNativeBuiltin(customComponentId) }
+    val isTouchpad = remember(key, customComponentId) {
+        com.sanket.tools.nexpad.model.ControllerTouchClassifier.isTouchpad(key, customComponentId)
+    }
+    val effectiveOnVibrate: () -> Unit = if (isTouchpad) {{}} else onVibrate
 
     // 1. Remote Compose (.nxprc) Document
     if (customComponentId != null && customComponentId.startsWith("rc.")) {
@@ -80,7 +84,7 @@ fun ControllerElementRenderer(
                 document = remoteDoc,
                 assignedControl = targetControl,
                 isConnected = isConnected,
-                inputTarget = viewModel?.asInputTarget(onVibrate) ?: NoOpInputTarget,
+                inputTarget = viewModel?.asInputTarget(effectiveOnVibrate) ?: NoOpInputTarget,
                 rumbleIntensity = rumbleIntensity,
                 labelStyle = labelStyle,
                 sizingPolicy = com.sanket.tools.nexpad.runtime.engine.NxprcSizingPolicy.GamepadHud,
@@ -100,7 +104,7 @@ fun ControllerElementRenderer(
             isConnected = isConnected,
             isRgbEnabled = isRgbEnabled,
             viewModel = viewModel,
-            onVibrate = onVibrate,
+            onVibrate = effectiveOnVibrate,
             sensitivity = sensitivity,
             heightScale = heightScale,
             isFlipped = isFlipped,
@@ -135,7 +139,7 @@ fun ControllerElementRenderer(
             definition = customDef,
             assignedControl = targetControl,
             isConnected = isConnected,
-            inputTarget = viewModel?.asInputTarget(onVibrate) ?: NoOpInputTarget,
+            inputTarget = viewModel?.asInputTarget(effectiveOnVibrate) ?: NoOpInputTarget,
             touchpadCurve = touchpadCurve,
             isLocked = isLocked,
             viewModel = viewModel
@@ -150,7 +154,7 @@ fun ControllerElementRenderer(
         isConnected = isConnected,
         isRgbEnabled = isRgbEnabled,
         viewModel = viewModel,
-        onVibrate = onVibrate,
+        onVibrate = effectiveOnVibrate,
         sensitivity = sensitivity,
         isLocked = isLocked,
         labelStyle = labelStyle,

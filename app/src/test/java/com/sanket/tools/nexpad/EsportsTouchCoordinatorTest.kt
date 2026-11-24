@@ -545,4 +545,39 @@ class EsportsTouchCoordinatorTest {
         registry.remove(K.LT)
         assertFalse(registry.isNearAny(screenX = 150f, screenY = 300f, marginPx = 20f))
     }
+
+    @Test
+    fun testStandaloneStickButtons_LsbRsb_HitTestedAsButtons_NotNonButtons() {
+        // Classification tests: LSB, RSB, L3, R3 are buttons, NOT non-buttons or joysticks
+        assertFalse("LSB must NOT be a non-button", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isNonButton(K.LSB))
+        assertFalse("RSB must NOT be a non-button", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isNonButton(K.RSB))
+        assertFalse("L3 must NOT be a non-button", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isNonButton("L3"))
+        assertFalse("R3 must NOT be a non-button", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isNonButton("R3"))
+
+        assertTrue("LS analog stick MUST be a non-button", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isNonButton(K.LS))
+        assertTrue("RS analog stick MUST be a non-button", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isNonButton(K.RS))
+        assertTrue("LTP touchpad MUST be a non-button", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isNonButton(K.LTP))
+        assertTrue("RTP touchpad MUST be a non-button", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isNonButton(K.RTP))
+
+        assertFalse("LSB must NOT be classified as an analog joystick", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isJoystick(K.LSB))
+        assertFalse("RSB must NOT be classified as an analog joystick", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isJoystick(K.RSB))
+        assertTrue("LS must be classified as an analog joystick", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isJoystick(K.LS))
+        assertTrue("RS must be classified as an analog joystick", com.sanket.tools.nexpad.model.ControllerTouchClassifier.isJoystick(K.RS))
+
+        // Hit-test integration test: LSB & RSB must register as hits when touched
+        val lsbRect = Rect(left = 70f, top = 70f, right = 130f, bottom = 130f)
+        val rsbRect = Rect(left = 470f, top = 470f, right = 530f, bottom = 530f)
+        registry.put(K.LSB, lsbRect)
+        registry.put(K.RSB, rsbRect)
+
+        val hitsLsb = registry.hitTestTouchDisk(screenX = 100f, screenY = 100f, thumbRadiusPx = 20f)
+        assertEquals("Direct touch on LSB must register LSB button hit", setOf(K.LSB), hitsLsb)
+
+        val hitsRsb = registry.hitTestTouchDisk(screenX = 500f, screenY = 500f, thumbRadiusPx = 20f)
+        assertEquals("Direct touch on RSB must register RSB button hit", setOf(K.RSB), hitsRsb)
+
+        // Must shield surrounding zone from floating joysticks
+        assertTrue("LSB must be recognized by isNearAny", registry.isNearAny(screenX = 100f, screenY = 100f, marginPx = 20f))
+        assertTrue("RSB must be recognized by isNearAny", registry.isNearAny(screenX = 500f, screenY = 500f, marginPx = 20f))
+    }
 }

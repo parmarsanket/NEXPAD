@@ -513,12 +513,13 @@ fun GamepadScreen(
                 )
             } else null
             val isLocked = if (isStick) (resolvedMode == com.sanket.tools.nexpad.model.JoystickMode.LOCKED) else (position.isLocked ?: true)
+            val isTouchpad = com.sanket.tools.nexpad.model.ControllerTouchClassifier.isTouchpad(key, position.customComponentId)
             com.sanket.tools.nexpad.ui.components.controller.ControllerElementRenderer(
                 key = key,
                 isConnected = isConnected,
                 isRgbEnabled = profile.isRgbEnabled,
                 viewModel = viewModel,
-                onVibrate = safeOnVibrate,
+                onVibrate = if (isTouchpad) {{}} else safeOnVibrate,
                 customComponentId = position.customComponentId,
                 sensitivity = position.sensitivity,
                 heightScale = position.heightScale ?: 1.0f,
@@ -1132,7 +1133,6 @@ fun UnifiedTouchSurface(
                                             rtpVelocityBuffer.clear()
                                             rtpDecayJob?.cancel()
                                             change.consume()
-                                            currentOnVibrate()
                                             currentOnRtpTouch(px - midX, py, true)
                                             android.util.Log.d("NEXPAD_TOUCH", "Unified: RTP claimed pid=$pid at ($px, $py)")
                                         }
@@ -1142,7 +1142,6 @@ fun UnifiedTouchSurface(
                                             ltpAnchorX = px
                                             ltpAnchorY = py
                                             change.consume()
-                                            currentOnVibrate()
                                             currentOnLtpTouch(px, py, true)
                                             currentViewModel?.updateLeftStick(0f, 0f)
                                             android.util.Log.d("NEXPAD_TOUCH", "Unified: LTP claimed pid=$pid at ($px, $py)")

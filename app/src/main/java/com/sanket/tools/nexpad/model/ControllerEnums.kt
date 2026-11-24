@@ -188,16 +188,12 @@ enum class TouchpadType(
  * and custom runtime interpreters.
  */
 object ControllerTouchClassifier {
-    /** Controls that are analog sticks, touchpads, or stick clicks (excluded from normal button tap/sweep). */
+    /** Controls that are analog sticks or touchpads (excluded from normal button tap/sweep). */
     val EXCLUDED_NON_BUTTON_KEYS: Set<String> = setOf(
         ControlKey.LS.key,
         ControlKey.RS.key,
-        ControlKey.LSB.key,
-        ControlKey.RSB.key,
         ControlKey.LTP.key,
-        ControlKey.RTP.key,
-        K.L3,
-        K.R3
+        ControlKey.RTP.key
     )
 
     /** Critical system and utility buttons protected from rolling multi-touch sweeps. */
@@ -240,14 +236,19 @@ object ControllerTouchClassifier {
     fun isJoystick(key: String?, customComponentId: String? = null): Boolean {
         if (key.isNullOrBlank()) return false
         val ctrl = ControlKey.fromIdentifier(key)
+        // If it's a standalone button (e.g. LSB / RSB / L3 / R3), it is NOT a joystick
+        if (ctrl?.componentType == ComponentType.BUTTON) {
+            return false
+        }
         if (ctrl == ControlKey.LS || ctrl == ControlKey.RS || ctrl?.componentType == ComponentType.JOYSTICK) {
             return true
         }
         val upper = key.uppercase()
-        if (upper == ControlKey.LS.key || upper == ControlKey.RS.key || upper.contains("JOYSTICK") || upper.contains("STICK")) {
+        if (upper == ControlKey.LS.key || upper == ControlKey.RS.key || upper.contains("JOYSTICK") || upper == "STICK") {
             return true
         }
-        if (customComponentId != null && customComponentId.contains("joystick", ignoreCase = true)) {
+        if (customComponentId != null && customComponentId.contains("joystick", ignoreCase = true) &&
+            !customComponentId.contains("lsb", ignoreCase = true) && !customComponentId.contains("rsb", ignoreCase = true)) {
             return true
         }
         return false
@@ -256,13 +257,18 @@ object ControllerTouchClassifier {
     /** Returns true if the key represents a non-button element (stick or touchpad). */
     fun isNonButton(key: String): Boolean {
         val ctrl = ControlKey.fromIdentifier(key)
+        // Standalone buttons (e.g. LSB, RSB, A, B, etc.) are ALWAYS interactive buttons
+        if (ctrl?.componentType == ComponentType.BUTTON) {
+            return false
+        }
         if (ctrl?.componentType == ComponentType.JOYSTICK || ctrl?.componentType == ComponentType.TOUCHPAD) {
             return true
         }
         val upper = key.uppercase()
         return EXCLUDED_NON_BUTTON_KEYS.contains(upper) ||
                 upper.contains("TOUCHPAD") ||
-                upper.contains("STICK")
+                upper.contains("JOYSTICK") ||
+                upper == "STICK"
     }
 
     /** Returns true if the key or customComponentId represents the Left Touchpad (LTP). */
