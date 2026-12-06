@@ -1,0 +1,55 @@
+name: Feature Request
+description: Suggest an improvement, procedural vector component, accessibility aid, or transport enhancement
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea for **NEXPAD**? Tell us what problem it solves for players!
+        *(For Windows companion features, visit [NEXPAD-Desktop](https://github.com/parmarsanket/NEXPAD-Desktop/issues/new).)*
+  - type: dropdown
+    id: area
+    attributes:
+      label: Feature Area
+      options:
+        - "HUD Studio & Custom Layouts"
+        - "Procedural Vector Controls"
+        - "Transport & Latency (AOA / UDP / ADB / BT)"
+        - "6-Axis Gyro & CemuHook DSU Motion"
+        - "Haptics & Visual Rumble"
+        - "Accessibility & Ergonomics"
+        - "Documentation / Onboarding"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement / Motivation
+      description: What limitation or gameplay friction does this address?
+      placeholder: "e.g., When playing racing sims on a tablet..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe clearly how you envision this feature working.
+      placeholder: "Describe the UX, control behavior, or setting..."
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Any workarounds or alternative designs you tried or considered.
+    validations:
+      required: false
+  - type: checkboxes
+    id: alignment
+    attributes:
+      label: Design Alignment
+      options:
+        - label: "I understand NEXPAD keeps gameplay controls 100% procedural Canvas vectors, offline-first, and zero-telemetry."
+          required: false

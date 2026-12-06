@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Windows Companion Issues (NEXPAD Desktop)
+    url: https://github.com/parmarsanket/NEXPAD-Desktop/issues/new
+    about: Report Windows app, ViGEmBus driver, WinUSB, firewall, or Microsoft Store issues in the NEXPAD-Desktop repository.
+  - name: Binary Protocol & NXPRC Spec (NEXPAD Protocol)
+    url: https://github.com/parmarsanket/NEXPAD-Protocol/issues/new
+    about: Discuss packet framing, DSU spec, or NXPRC format changes in NEXPAD-Protocol.
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/parmarsanket/NEXPAD/security/advisories/new
+    about: Report security vulnerabilities privately instead of filing a public issue.

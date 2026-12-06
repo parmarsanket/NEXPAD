@@ -1,0 +1,92 @@
+name: Bug Report
+description: Report a crash, connection failure, input/gyro glitch, or UI issue in NEXPAD for Android
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in **NEXPAD (Android)**!
+        - Reporting a **security vulnerability**? Please use [SECURITY.md](../../SECURITY.md) privately instead of opening a public issue.
+        - Experiencing a **Windows PC / ViGEmBus / Microsoft Store** issue? Please file it in [NEXPAD-Desktop](https://github.com/parmarsanket/NEXPAD-Desktop/issues/new).
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component / Transport Affected
+      description: Which part of NEXPAD was active when the issue occurred?
+      options:
+        - "USB AOA 2.0 (Zero-Driver)"
+        - "Wi-Fi UDP (Port 9999)"
+        - "ADB Reverse TCP"
+        - "Bluetooth RFCOMM"
+        - "6-Axis Gyro / CemuHook DSU (Port 26760)"
+        - "HUD Studio / Custom Layouts / NXPRC"
+        - "Gamepad Touch Controls / Haptics"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: NEXPAD Android Version
+      placeholder: "e.g., v1.0.0 (Play Store) or v1.1 debug build"
+    validations:
+      required: true
+  - type: input
+    id: desktop_version
+    attributes:
+      label: NEXPAD Desktop Version (if connected)
+      placeholder: "e.g., 1.0.5.0 (Microsoft Store) or standalone Setup"
+    validations:
+      required: false
+  - type: input
+    id: device_os
+    attributes:
+      label: Android Device & OS Version
+      placeholder: "e.g., Samsung Galaxy S24 / Android 15 (API 35)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: A clear and concise description of the bug.
+      placeholder: "Describe what broke or behaved unexpectedly..."
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps so maintainers can reproduce the issue reliably.
+      value: |
+        1. Open NEXPAD Desktop on Windows and connect via ...
+        2. In NEXPAD Android, tap ...
+        3. Trigger ...
+        4. Observe error
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs. Actual Behavior
+      placeholder: "What you expected to happen vs. what actually happened."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs / Screenshots
+      description: Attach Logcat output, screenshots, or connection status messages if available.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Quick Pre-Submit Checks
+      options:
+        - label: I confirmed this is not a security vulnerability (security reports go through SECURITY.md).
+          required: true
+        - label: I checked existing open issues so this is not a duplicate.
+          required: false
