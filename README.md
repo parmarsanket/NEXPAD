@@ -37,6 +37,7 @@
 
 - [Overview](#-overview)
 - [Quick Install](#-quick-install)
+- [Visual Showcase](#-visual-showcase)
 - [Key Features](#-key-features)
 - [Device & System Requirements](#-device--system-requirements)
 - [Transport Comparison Matrix](#-transport-comparison-matrix)
@@ -110,6 +111,33 @@ For direct downloads, offline installers, or manual installation, fetch the asse
 **Standalone assets available on GitHub Releases:**
 * 🤖 **Android Mobile APK**: [`app-release.apk`](https://github.com/parmarsanket/NEXPAD/releases/tag/v1.0.0) (Signed production release for Android 8.0+)
 * 🪟 **Windows Companion Setup**: [`NEXPAD_Desktop_Setup.exe`](https://github.com/parmarsanket/NEXPAD-Desktop/releases/tag/v1.0.0) (Complete Windows All-in-One Installer)
+
+---
+
+## 🖼️ Visual Showcase
+
+See **NEXPAD Android** paired live with **NEXPAD Desktop** *(click any image for full `1920×1080` view, or explore all 4 studio views on [NEXPAD-Desktop](https://github.com/parmarsanket/NEXPAD-Desktop#-visual-showcase))*:
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="assets/screenshots/01_gamepad_and_desktop_bridge.png">
+        <img src="assets/screenshots/01_gamepad_and_desktop_bridge.png" alt="NEXPAD Mobile Virtual Gamepad & ViGEmBus Kernel Driver" width="100%"/>
+      </a>
+      <br/>
+      <b>Xbox 360 &amp; DualShock 4 Virtual Gamepad</b><br/>
+      <sub>120 FPS procedural Android controller paired directly with NEXPAD Desktop's ViGEmBus driver and quick presets.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="assets/screenshots/02_motion_aim_and_dsu_hub.png">
+        <img src="assets/screenshots/02_motion_aim_and_dsu_hub.png" alt="200Hz Trackpad Motion Aim & CemuHook DSU Output Hub" width="100%"/>
+      </a>
+      <br/>
+      <b>200 Hz Trackpad, Gyro Aim &amp; CemuHook DSU</b><br/>
+      <sub>Phone IMU &amp; touch trackpad streaming real-time 6-axis motion telemetry over UDP Port <code>26760</code> to Windows games and emulators.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
