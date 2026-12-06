@@ -116,25 +116,43 @@ For direct downloads, offline installers, or manual installation, fetch the asse
 
 ## 🖼️ Visual Showcase
 
-See **NEXPAD Android** paired live with **NEXPAD Desktop** *(click any image for full `1920×1080` view, or explore all 4 studio views on [NEXPAD-Desktop](https://github.com/parmarsanket/NEXPAD-Desktop#-visual-showcase))*:
+See how **NEXPAD Android** and **NEXPAD Desktop** pair together—from kernel-level Xbox 360 / DualShock 4 emulation and 200 Hz CemuHook motion output to the Skia Component & AI Layer Studio *(click any image to view full `1920×1080` resolution)*:
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <a href="assets/screenshots/01_gamepad_and_desktop_bridge.png">
-        <img src="assets/screenshots/01_gamepad_and_desktop_bridge.png" alt="NEXPAD Mobile Virtual Gamepad & ViGEmBus Kernel Driver" width="100%"/>
+      <a href="assets/screenshots/01_virtual_gamepad_driver.png">
+        <img src="assets/screenshots/01_virtual_gamepad_driver.png" alt="ViGEmBus Dual Gamepad Engine & Calibration" width="100%"/>
       </a>
       <br/>
-      <b>Xbox 360 &amp; DualShock 4 Virtual Gamepad</b><br/>
-      <sub>120 FPS procedural Android controller paired directly with NEXPAD Desktop's ViGEmBus driver and quick presets.</sub>
+      <b>1. Virtual Gamepad Driver &amp; Calibration</b><br/>
+      <sub>Xbox 360 &amp; DualShock 4 kernel emulation with quick presets and sensitivity controls paired live with the mobile gamepad.</sub>
     </td>
     <td width="50%" align="center">
-      <a href="assets/screenshots/02_motion_aim_and_dsu_hub.png">
-        <img src="assets/screenshots/02_motion_aim_and_dsu_hub.png" alt="200Hz Trackpad Motion Aim & CemuHook DSU Output Hub" width="100%"/>
+      <a href="assets/screenshots/02_gyro_motion_aiming.png">
+        <img src="assets/screenshots/02_gyro_motion_aiming.png" alt="200Hz Gyroscope Motion Aiming & CemuHook DSU Hub" width="100%"/>
       </a>
       <br/>
-      <b>200 Hz Trackpad, Gyro Aim &amp; CemuHook DSU</b><br/>
-      <sub>Phone IMU &amp; touch trackpad streaming real-time 6-axis motion telemetry over UDP Port <code>26760</code> to Windows games and emulators.</sub>
+      <b>2. 200 Hz Gyroscope &amp; CemuHook DSU Hub</b><br/>
+      <sub>Live 6-axis gyro/accelerometer telemetry streamed over UDP Port <code>26760</code> for Cemu, Yuzu, Ryujinx, and Dolphin.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="assets/screenshots/03_component_studio.png">
+        <img src="assets/screenshots/03_component_studio.png" alt="3D Tactile Component Studio & Skia Compiler" width="100%"/>
+      </a>
+      <br/>
+      <b>3. NXPRC Component Studio &amp; Skia Compiler</b><br/>
+      <sub>Live HTML/CSS-to-Skia vector authoring sandbox with harmonic spring physics and instant theme export to phone.</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="assets/screenshots/04_layer_studio_ai_copilot.png">
+        <img src="assets/screenshots/04_layer_studio_ai_copilot.png" alt="8-Layer Vector Decomposition, AI Copilot & HUD Editor" width="100%"/>
+      </a>
+      <br/>
+      <b>4. 8-Layer Studio, AI Copilot &amp; HUD Editor</b><br/>
+      <sub>Per-layer vector inspection paired with surgical AI prompts and drag-and-drop mobile HUD customization.</sub>
     </td>
   </tr>
 </table>
